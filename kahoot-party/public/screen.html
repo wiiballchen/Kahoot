@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#130d2c">
+  <title>派對快問快答｜大螢幕</title>
+  <link rel="stylesheet" href="/screen.css">
+</head>
+<body>
+  <main class="screen-shell">
+
+    <header class="screen-header">
+      <div class="screen-brand">
+        <div class="screen-brand-mark">Q!</div>
+        <div>
+          <div class="screen-brand-name">派對快問快答</div>
+          <div class="screen-brand-sub" id="screenStatus">
+            投影畫面 · 等待遊戲
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-progress" id="screenProgress">
+        尚未開始
+      </div>
+    </header>
+
+    <section class="screen-main">
+
+      <!-- 左側：題目與作答資訊 -->
+      <article class="screen-question-card">
+
+        <div class="screen-question-meta">
+          <span class="screen-phase" id="screenPhase">
+            尚未建立遊戲
+          </span>
+
+          <span class="screen-question-number" id="screenQuestionNumber"></span>
+        </div>
+
+        <h1 class="screen-question" id="screenQuestion">
+          等待主持人建立遊戲
+        </h1>
+
+        <div class="screen-timer" id="screenTimerWrap" hidden>
+          <strong id="screenTimerText">10</strong>
+          <div class="screen-timer-track">
+            <div id="screenTimerBar"></div>
+          </div>
+        </div>
+
+        <div class="screen-options" id="screenOptions"></div>
+
+        <div class="screen-correct" id="screenCorrect" hidden></div>
+
+        <div class="screen-message" id="screenMessage">
+          遊戲建立後，題目與排行榜會自動顯示在這裡。
+        </div>
+
+      </article>
+
+      <!-- 右側：前10名排行榜 -->
+      <aside class="screen-rank-card">
+
+        <div class="screen-rank-head">
+          <div>
+            <div class="screen-rank-eyebrow">
+              LIVE LEADERBOARD
+            </div>
+
+            <h2 id="screenRankTitle">目前前 10 名</h2>
+          </div>
+
+          <div class="screen-top-ten">TOP 10</div>
+        </div>
+
+        <div class="screen-rank-list" id="screenLeaderboard">
+          <div class="screen-empty">
+            等待玩家加入或累積得分
+          </div>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <footer class="screen-footer">
+      <span id="screenFooterLeft">
+        此頁面可投影在前方大螢幕
+      </span>
+
+      <span>POWERED BY REAL-TIME QUIZ</span>
+    </footer>
+
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/screen.js"></script>
+</body>
+</html>
