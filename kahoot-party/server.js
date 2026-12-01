@@ -441,7 +441,7 @@ io.on('connection', socket => {
   });
 });
 
-app.get('/host', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
+app.get('/wwww', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
