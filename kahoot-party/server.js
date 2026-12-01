@@ -172,6 +172,7 @@ function sendState(target) {
   else if (game) {
     io.to(`game:${game.pin}`).emit('game:state', state);
     io.to('host-room').emit('game:state', state);
+    io.to('screen-room').emit('game:state', state);
     persistActiveGame();
     for (const player of game.players.values()) {
       if (player.socketId) {
@@ -393,7 +394,12 @@ io.on('connection', socket => {
     if (!socket.data.isHost) return socket.emit('game:error', '主持人登入已失效，請重新登入。');
     socket.emit('game:state', publicState());
   });
-
+  // 大螢幕投影頁面監聽遊戲狀態
+  socket.on('screen:watch', () => {
+    socket.join('screen-room');
+    socket.emit('game:state', publicState());
+  });
+  
   socket.on('player:join', ({ pin, name, playerId } = {}) => {
     pin = String(pin || '').trim();
     name = cleanText(name, 16);
@@ -442,6 +448,7 @@ io.on('connection', socket => {
 });
 
 app.get('/wwww', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
+app.get('/screen', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'screen.html')));
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
