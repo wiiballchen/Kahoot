@@ -88,6 +88,8 @@
     if (!joined) return;
     if (state.phase === 'lobby' || state.phase === 'no-game') {
       showOnly('waitingView');
+      // 等待玩家加入時顯示 PIN
+      $('waitingView').querySelector('.room-pill')?.classList.remove('hidden');
     } else if (state.phase === 'question') {
       if (lastQuestionIndex !== state.questionIndex) {
         lastQuestionIndex = state.questionIndex;
@@ -98,6 +100,8 @@
       renderLeaderboard(state, false);
     } else if (state.phase === 'ready') {
       showOnly('waitingView');
+      // 每題結算後的等待畫面隱藏 PIN
+      $('waitingView').querySelector('.room-pill')?.classList.add('hidden');
       $('waitingView').querySelector('h1').textContent = '本題已結算';
       $('waitingView').querySelector('.muted').textContent = '休息一下，下一題即將開始！';
     } else if (state.phase === 'finished') {
