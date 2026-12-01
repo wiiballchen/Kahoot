@@ -112,8 +112,7 @@
   function renderQuestion(state) {
     showOnly('questionView');
     const q = state.question;
-    $('questionBadge').textContent = state.isWarmup ? '暖身題' : '正式題';
-    $('questionNumber').textContent = `第 ${state.questionIndex + 1} / 9 題`;
+    $('questionNumber').textContent = `第 ${state.questionIndex + 1} / ${state.totalQuestions || 8} 題`;
     $('questionText').textContent = q.question;
     $('answerStatus').textContent = selectedChoice === null ? '選出你認為正確的答案！' : '答案已送出！等待本題結算…';
     document.querySelectorAll('.answer-option').forEach((button, index) => {
