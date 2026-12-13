@@ -174,7 +174,7 @@
 
   function myRankText(rows) {
     const myRank = (rows || []).find(row => row.id === playerId);
-    if (!myRank) return '本場排名：目前未進入前 10 名';
+    if (!myRank) return '本場排名：目前未進入前 5 名';
     return `目前排名第 ${myRank.rank} 名　｜　累積 ${myRank.score.toLocaleString()} 分`;
   }
 
