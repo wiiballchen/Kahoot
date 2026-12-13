@@ -41,7 +41,7 @@
       $('screenMessage').textContent =
         '遊戲建立後，題目與排行榜會自動顯示在這裡。';
 
-      $('screenRankTitle').textContent = '目前前 10 名';
+      $('screenRankTitle').textContent = '目前前 5 名';
 
       renderRows([]);
 
@@ -140,7 +140,7 @@
         '本題已結算，準備下一題';
 
       $('screenMessage').textContent =
-        '前 10 名累積排名已更新，等待主持人開始下一題。';
+        '前 5 名累積排名已更新，等待主持人開始下一題。';
 
       $('screenFooterLeft').textContent =
         '下一題即將開始';
@@ -159,7 +159,7 @@
         '遊戲結束，恭喜得獎者！';
 
       $('screenMessage').textContent =
-        '謝謝所有參賽者！以下是本場最終前 10 名。';
+        '謝謝所有參賽者！以下是本場最終前 5 名。';
 
       $('screenFooterLeft').textContent =
         '感謝參與派對快問快答';
@@ -210,10 +210,10 @@
 
     // 排行榜標題
     $('screenRankTitle').textContent = isFinal
-      ? '最終前 10 名'
+      ? '最終前 5 名'
       : isResult
         ? '本題結算後累積排名'
-        : '目前累積前 10 名';
+        : '目前累積前 5 名';
 
     // 排行榜資料
     const rows = Array.isArray(state.leaderboard)
@@ -287,7 +287,7 @@
     });
   }
 
-  // 繪製前10名排行榜
+  // 繪製前5名排行榜
   function renderRows(rows) {
 
     const container = $('screenLeaderboard');
@@ -307,7 +307,7 @@
       return;
     }
 
-    rows.slice(0, 10).forEach((row, index) => {
+    rows.slice(0, 5).forEach((row, index) => {
 
       const item = document.createElement('div');
 
