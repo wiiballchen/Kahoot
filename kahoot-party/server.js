@@ -153,7 +153,7 @@ function publicState() {
     isWarmup: game.currentIndex === 0,
     startedAt: game.startedAt,
     endsAt: game.endsAt,
-    leaderboard: rankPlayers().slice(0, 10),
+    leaderboard: rankPlayers().slice(0, 5),
     answeredCount: [...game.players.values()].filter(p => p.answers[game.currentIndex] !== undefined).length
   };
   if (game.phase === 'question' && q) {
